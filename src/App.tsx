@@ -85,7 +85,7 @@ const Navbar = () => {
           <a href="#inicio" className="hover:text-brand-secondary transition-colors">Inicio</a>
           <a href="#sucursales" className="hover:text-brand-secondary transition-colors">Sucursales</a>
           <a href="#galeria" className="hover:text-brand-secondary transition-colors">Galería</a>
-          <a href="https://wa.me/5492494288629" target="_blank" rel="noreferrer" className={`flex items-center gap-2 px-5 py-2.5 rounded-lg transition-all ${isScrolled ? "bg-brand-primary text-white hover:bg-brand-secondary" : "bg-white text-brand-primary hover:bg-brand-bg"}`}>
+          <a href="https://wa.me/5492494288629" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 px-5 py-2.5 rounded-lg transition-all ${isScrolled ? "bg-brand-primary text-white hover:bg-brand-secondary" : "bg-white text-brand-primary hover:bg-brand-bg"}`}>
             <MessageCircle size={14} /> WhatsApp
           </a>
         </div>
@@ -102,7 +102,7 @@ const Navbar = () => {
               <a href="#inicio" onClick={() => setIsMenuOpen(false)} className="text-brand-primary font-bold text-lg">Inicio</a>
               <a href="#sucursales" onClick={() => setIsMenuOpen(false)} className="text-brand-primary font-bold text-lg">Sucursales</a>
               <a href="#galeria" onClick={() => setIsMenuOpen(false)} className="text-brand-primary font-bold text-lg">Galería</a>
-              <a href="https://wa.me/5492494288629" className="bg-brand-primary text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2">WhatsApp</a>
+              <a href="https://wa.me/5492494288629" target="_blank" rel="noopener noreferrer" className="bg-brand-primary text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2">WhatsApp</a>
             </div>
           </motion.div>
         )}
@@ -206,7 +206,7 @@ const Hero = () => {
             <a
               href={slides[current].buttonLink}
               target={slides[current].isExternal ? "_blank" : "_self"}
-              rel={slides[current].isExternal ? "noreferrer" : undefined}
+              rel={slides[current].isExternal ? "noopener noreferrer" : undefined}
               className="inline-flex items-center gap-2 bg-brand-secondary text-white px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg text-sm uppercase tracking-widest font-owners"
             >
               {slides[current].buttonText}
@@ -433,7 +433,7 @@ const BannerWhatsapp = () => {
         <a
           href="https://wa.me/5492494288629"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-brand-secondary hover:bg-white hover:text-brand-primary text-white px-7 py-3 rounded-xl font-bold transition-all shadow-md text-xs md:text-sm uppercase tracking-wider shrink-0 font-owners"
         >
           <MessageCircle size={18} />
@@ -486,194 +486,4 @@ const Sucursales = () => {
                       <MapPin size={16} className="text-brand-secondary" /> {sucursales[activeTab].address}
                     </div>
                   </div>
-                  <a href={sucursales[activeTab].whatsapp} target="_blank" rel="noreferrer" className="w-full md:w-auto flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#1ebd5b] transition-all font-owners">
-                    <MessageCircle size={20} /> WhatsApp
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// --- NUEVA GALERÍA DE IMÁGENES REDUCIDA A LA MITAD Y EN FORMATO CARRUSEL CUADRADO ---
-
-const GaleriaSlider = () => {
-  const images = [
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/novum-farmacias-atencion.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/kuala-lumpur-farmacia-novum.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/novum-farmacias-tandil-kuala-lumpur.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/tandil-novum.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/novafarma-novum.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/farmacias-tandil-atencion.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/piedra-que-late-tandil-farmacias.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/piedra-que-late-tandil-novum-farmacias.webp",
-    "https://novumfarmacias.com.ar/wp-content/uploads/2026/07/kuala-lumpur-atencion-novum-farmacias.webp"
-  ];
-
-  const [startIndex, setStartIndex] = useState(0);
-
-  const next = useCallback(() => {
-    setStartIndex((prev) => (prev + 1) % images.length);
-  }, [images.length]);
-
-  const prev = useCallback(() => {
-    setStartIndex((prev) => (prev - 1 + images.length) % images.length);
-  }, [images.length]);
-
-  useEffect(() => {
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, [next]);
-
-  // Obtener 3 imágenes consecutivas manteniendo el loop
-  const visibleImages = [
-    images[startIndex],
-    images[(startIndex + 1) % images.length],
-    images[(startIndex + 2) % images.length]
-  ];
-
-  return (
-    <section id="galeria" className="py-12 md:py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="relative group">
-          
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={startIndex}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.5 }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -50) next();
-                if (info.offset.x > 50) prev();
-              }}
-              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 cursor-grab active:cursor-grabbing touch-pan-y"
-            >
-              {visibleImages.map((imgUrl, idx) => (
-                <div
-                  key={`${startIndex}-${idx}`}
-                  className={`relative aspect-square overflow-hidden rounded-2xl shadow-md border border-brand-primary/5 bg-brand-bg/20 ${
-                    idx >= 1 ? "hidden sm:block" : ""
-                  } ${idx === 2 ? "hidden md:block" : ""}`}
-                >
-                  <img
-                    src={imgUrl}
-                    alt={`Galería Novum ${idx + 1}`}
-                    className="w-full h-full object-cover pointer-events-none hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Flechas de navegación (Desktop) */}
-          <div className="absolute inset-0 hidden md:flex items-center justify-between pointer-events-none -mx-5">
-            <button
-              onClick={prev}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-white/90 shadow-lg text-brand-primary flex items-center justify-center hover:bg-brand-primary hover:text-white transition-all border border-brand-primary/10"
-              aria-label="Anterior en galería"
-            >
-              <ChevronLeft size={22} />
-            </button>
-            <button
-              onClick={next}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-white/90 shadow-lg text-brand-primary flex items-center justify-center hover:bg-brand-primary hover:text-white transition-all border border-brand-primary/10"
-              aria-label="Siguiente en galería"
-            >
-              <ChevronRight size={22} />
-            </button>
-          </div>
-
-          {/* Puntos de posición inferiores */}
-          <div className="flex justify-center gap-2 mt-8">
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setStartIndex(idx)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  startIndex === idx ? "w-6 bg-brand-secondary" : "w-2 bg-brand-primary/20 hover:bg-brand-primary/40"
-                }`}
-                aria-label={`Ir a foto ${idx + 1}`}
-              />
-            ))}
-          </div>
-
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Valores = () => (
-  <section id="valores" className="py-24 bg-brand-primary text-white">
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span className="text-brand-secondary font-bold uppercase tracking-[0.3em] text-[10px] mb-4 block">Esencia Novum</span>
-          <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Valores que <br /> nos definen.</h2>
-          <p className="text-lg text-white/50 leading-relaxed italic">Te atendemos mejor.</p>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[ { i: Heart, t: "Calidez" }, { i: Leaf, t: "Naturalidad" }, { i: MapPin, t: "Cercanía" }, { i: ShieldCheck, t: "Calidad" } ].map((v, idx) => (
-            <div key={idx} className="p-6 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
-              <v.i size={28} className="text-brand-secondary mb-3" />
-              <h4 className="text-sm font-bold uppercase tracking-wider">{v.t}</h4>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-const Contacto = () => (
-  <section id="contacto" className="py-24 bg-white text-center">
-    <div className="max-w-5xl mx-auto px-6">
-      <h2 className="text-5xl md:text-7xl font-extrabold mb-6 text-brand-primary tracking-tighter">¿Hablamos?</h2>
-      <p className="text-base md:text-lg text-brand-text/50 mb-16 font-light max-w-2xl mx-auto">Nuestro equipo está listo para brindarte asesoramiento inmediato vía WhatsApp.</p>
-      
-      <div className="grid md:grid-cols-3 gap-8">
-        {[ 
-          { n: "Novafarma", l: "https://wa.me/5492494272729", s: "https://novumfarmacias.com.ar/wp-content/uploads/2026/04/novafarma-91b9ac.svg" },
-          { n: "Piedra Que Late", l: "https://wa.me/5492494370055", s: "https://novumfarmacias.com.ar/wp-content/uploads/2026/04/piedra-que-late-98ef69.svg" },
-          { n: "Kuala Lumpur", l: "https://wa.me/5492494288629", s: "https://novumfarmacias.com.ar/wp-content/uploads/2026/04/kualalumpur-5db8e5.svg" }
-        ].map((sede) => (
-          <a key={sede.n} href={sede.l} target="_blank" rel="noreferrer" className="bg-brand-bg/30 p-10 rounded-[2rem] border-2 border-transparent hover:border-brand-secondary hover:bg-white transition-all duration-300 flex flex-col items-center gap-8 shadow-sm group">
-            <div className="h-16 md:h-20 w-full flex items-center justify-center">
-              <img src={sede.s} alt={sede.n} className="max-w-full max-h-full object-contain" />
-            </div>
-            <div className="px-5 py-2 bg-brand-primary text-white rounded-full text-[10px] font-bold uppercase tracking-widest font-owners">
-              WhatsApp
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const Footer = () => (
-  <footer className="py-16 bg-brand-bg/50">
-    <div className="max-w-7xl mx-auto px-6 text-center md:text-left">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-10">
-        <img src="https://novumfarmacias.com.ar/wp-content/uploads/2026/04/Horizontal-blanco.png" alt="Novum" className="w-40 brightness-0 opacity-60" />
-        <div className="flex space-x-4">
-          <a href="https://www.instagram.com/novumfarmacias/" className="text-brand-primary/60 hover:text-brand-secondary transition-colors"><Instagram size={20} /></a>
-          <a href="https://www.facebook.com/novumfarmacias/" className="text-brand-primary/60 hover:text-brand-secondary transition-colors"><Facebook size={20} /></a>
-          <a href="https://linkedin.com/company/novum-farmacias/" className="text-brand-primary/60 hover:text-brand-secondary transition-colors"><Linkedin size={20} /></a>
-        </div>
-      </div>
-      <div className="pt-8 border-t border-brand-primary/5 text-[10px] text-brand-primary/40 uppercase tracking-[0.2em] font-medium text-center">
-        © 2026 Novum Farmacias. Todos los derechos reservados.
-      </div>
-    </div>
-  </footer>
-);
+                  <a href={sucursales
